@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart Form Autofill</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero card">
+        <div>
+          <p class="eyebrow">Privacy-first local autofill</p>
+          <h1>Smart Form Autofill</h1>
+          <p class="lede">Store your profile once and fill matching form fields offline on any supported website.</p>
+        </div>
+        <div class="hero-actions">
+          <button id="fill-form" type="button" class="primary">Fill Current Form</button>
+          <a id="open-settings" class="secondary button-link" href="../settings/settings.html" target="_blank" rel="noopener noreferrer">Open Settings</a>
+        </div>
+      </section>
+
+      <section class="card summary">
+        <div class="summary-row">
+          <div>
+            <span class="summary-label">Stored Fields</span>
+            <strong id="field-count">0</strong>
+          </div>
+          <div>
+            <span class="summary-label">Status</span>
+            <strong id="status-text">Ready</strong>
+          </div>
+        </div>
+        <p id="status-detail" class="status-detail">Your profile is stored locally with chrome.storage.local.</p>
+      </section>
+
+      <section class="card fields-card">
+        <div class="section-heading">
+          <h2>Stored Fields</h2>
+          <span id="last-updated" class="muted"></span>
+        </div>
+        <div id="fields-list" class="fields-list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <template id="field-template">
+      <article class="field-item">
+        <div class="field-main">
+          <h3 class="field-name"></h3>
+          <p class="field-meta"></p>
+        </div>
+        <div class="field-activity">
+          <span class="alias-pill"></span>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

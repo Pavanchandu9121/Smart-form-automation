@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart Form Autofill Settings</title>
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero card">
+        <div>
+          <p class="eyebrow">Local profile manager</p>
+          <h1>Smart Form Autofill Settings</h1>
+          <p class="lede">Create unlimited custom fields, define aliases, and keep everything stored locally in chrome.storage.local.</p>
+        </div>
+        <div class="hero-actions">
+          <button id="export-profile" class="secondary">Export Profile</button>
+          <button id="import-profile" class="secondary">Import Profile</button>
+          <input id="import-file" type="file" accept="application/json" hidden />
+        </div>
+      </header>
+
+      <section class="content-grid">
+        <section class="card form-card">
+          <div class="section-heading">
+            <h2 id="form-title">Add Field</h2>
+            <button id="reset-form" class="text-button" type="button">Reset</button>
+          </div>
+
+          <div class="scope-toggle" role="tablist" aria-label="Field scope">
+            <button id="scope-global" type="button" class="scope-button is-active" aria-pressed="true">Global</button>
+            <button id="scope-domain" type="button" class="scope-button" aria-pressed="false">Domain</button>
+          </div>
+
+          <form id="field-form" class="field-form">
+            <input type="hidden" id="field-id" />
+            <input type="hidden" id="field-scope" value="global" />
+
+            <label>
+              <span>Field Name</span>
+              <input id="field-name" type="text" placeholder="Phone Number" required />
+            </label>
+
+            <label>
+              <span>Field Value</span>
+              <textarea id="field-value" rows="4" placeholder="9876543210" required></textarea>
+            </label>
+
+            <label>
+              <span>Aliases</span>
+              <textarea id="field-aliases" rows="3" placeholder="phone, mobile, contact number"></textarea>
+            </label>
+
+            <label id="field-domain-group" class="domain-group is-hidden">
+              <span>Domain</span>
+              <input id="field-domain" type="text" placeholder="example.com" />
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" id="save-field" class="primary">Save Field</button>
+              <button type="button" id="delete-field" class="danger" disabled>Delete Field</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card list-card">
+          <div class="section-heading">
+            <div>
+              <h2>Stored Fields</h2>
+              <p id="field-summary" class="muted"></p>
+            </div>
+            <span id="storage-status" class="status-chip">Ready</span>
+          </div>
+          <div id="field-list" class="field-list" aria-live="polite"></div>
+        </section>
+      </section>
+
+      <section class="card help-card">
+        <h2>Import / Export Format</h2>
+        <pre>{
+  "version": 1,
+  "fields": [
+    {
+      "name": "Phone",
+      "value": "9876543210",
+      "aliases": ["phone", "mobile"]
+    }
+  ],
+  "domains": {
+    "example.com": {
+      "fields": [
+        {
+          "name": "Work Email",
+          "value": "me@example.com",
+          "aliases": ["email"]
+        }
+      ]
+    }
+  }
+}</pre>
+      </section>
+    </main>
+
+    <template id="stored-field-template">
+      <article class="stored-field">
+        <div class="stored-field-main">
+          <h3 class="stored-field-title"></h3>
+          <p class="stored-field-meta"></p>
+          <p class="stored-field-aliases"></p>
+        </div>
+        <div class="stored-field-actions">
+          <button type="button" class="text-button edit-button">Edit</button>
+          <button type="button" class="text-button delete-button">Delete</button>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="settings.js"></script>
+  </body>
+</html>
